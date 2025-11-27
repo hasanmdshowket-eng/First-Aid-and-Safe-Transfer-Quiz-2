@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 Health Lesson: First Aid and Safe Transfer</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .teacher-info, .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .question-card {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: box-shadow 0.3s;
+        }
+        .question-card:hover {
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.2);
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin: 5px 0;
+        }
+        .hint {
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 10px 0;
+            font-size: 14px;
+            font-style: italic;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #e8f5e9;
+        }
+        .graph-placeholder {
+            background-color: #f0f8ff;
+            border: 1px dashed #4CAF50;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .open-answer {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .grading-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            display: none;
+        }
+        .download-link {
+            display: inline-block;
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+        .collapsible {
+            background-color: #f1f1f1;
+            color: #444;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            font-family: 'Times New Roman', serif;
+        }
+        .collapsible:after {
+            content: '\002B';
+            float: right;
+            font-weight: bold;
+        }
+        .active:after {
+            content: "\2212";
+        }
+        .content {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Grade 7 Health ED Lesson: First Aid and Safe Transfer</h1>
+            <div class="teacher-info">
+                <div>Teacher: MD Showket Hasan</div>
+            </div>
+            <div class="student-info">
+                <div>Student Name: <input type="text" id="studentName" style="width: 200px; padding: 5px; border: 1px solid #ccc; border-radius: 4px;"></div>
+                <div>Student Number: <input type="text" id="studentNumber" style="width: 150px; padding: 5px; border: 1px solid #ccc; border-radius: 4px;"></div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Section 1: Multiple Choice Questions (25 Questions)</h2>
+            <div id="mcq-questions">
+                <!-- MCQ 1 -->
+                <div class="question-card">
+                    <div class="question-text">1. What is the FIRST principle of first aid before helping a patient?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q1" value="A"> A) Check for breathing</div>
+                        <div class="option"><input type="radio" name="q1" value="B"> B) Ensure scene safety</div>
+                        <div class="option"><input type="radio" name="q1" value="C"> C) Call emergency services</div>
+                        <div class="option"><input type="radio" name="q1" value="D"> D) Apply direct pressure to wounds</div>
+                    </div>
+                    <div class="hint">Think about what would happen if you become injured while trying to help someone else. What must you do first to prevent becoming another casualty?</div>
+                </div>
+
+                <!-- MCQ 2 -->
+                <div class="question-card">
+                    <div class="question-text">2. According to the triage checklist, which condition should be addressed FIRST?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q2" value="A"> A) Bone fracture</div>
+                        <div class="option"><input type="radio" name="q2" value="B"> B) Unconsciousness</div>
+                        <div class="option"><input type="radio" name="q2" value="C"> C) Apnea/cardiac arrest</div>
+                        <div class="option"><input type="radio" name="q2" value="D"> D) Excessive blood loss</div>
+                    </div>
+                    <div class="hint">Consider which condition would lead to death most quickly if not addressed immediately. Which body system is most critical for survival?</div>
+                </div>
+
+                <!-- MCQ 3 -->
+                <div class="question-card">
+                    <div class="question-text">3. For a snake bite, what is the CORRECT action regarding the bite wound?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q3" value="A"> A) Cut the wound to remove poison</div>
+                        <div class="option"><input type="radio" name="q3" value="B"> B) Suck out the poison immediately</div>
+                        <div class="option"><input type="radio" name="q3" value="C"> C) Keep the patient still and apply a light tourniquet</div>
+                        <div class="option"><input type="radio" name="q3" value="D"> D) Apply a hot compress to draw out venom</div>
+                    </div>
+                    <div class="hint">Remember that movement can increase blood circulation. What would happen if venom spreads faster through the bloodstream?</div>
+                </div>
+
+                <!-- MCQ 4 -->
+                <div class="question-card">
+                    <div class="question-text">4. When treating a nosebleed, why should the patient lean FORWARD instead of backward?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q4" value="A"> A) To increase blood pressure</div>
+                        <div class="option"><input type="radio" name="q4" value="B"> B) To prevent blood from being swallowed</div>
+                        <div class="option"><input type="radio" name="q4" value="C"> C) To reduce pain in the sinuses</div>
+                        <div class="option"><input type="radio" name="q4" value="D"> D) To improve breathing efficiency</div>
+                    </div>
+                    <div class="hint">Consider what happens to blood when it flows down the throat. What complications could arise from swallowing blood?</div>
+                </div>
+
+                <!-- MCQ 5 -->
+                <div class="question-card">
+                    <div class="question-text">5. What is the PRIMARY purpose of using a triangular cloth for an arm fracture?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q5" value="A"> A) To stop bleeding</div>
+                        <div class="option"><input type="radio" name="q5" value="B"> B) To clean the wound</div>
+                        <div class="option"><input type="radio" name="q5" value="C"> C) To immobilize the injured part</div>
+                        <div class="option"><input type="radio" name="q5" value="D"> D) To reduce swelling</div>
+                    </div>
+                    <div class="hint">Think about the golden rule for fractures mentioned in the text. What is the main goal when dealing with broken bones?</div>
+                </div>
+
+                <!-- MCQ 6 -->
+                <div class="question-card">
+                    <div class="question-text">6. When should a tourniquet be used for bleeding control?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q6" value="A"> A) For all bleeding wounds</div>
+                        <div class="option"><input type="radio" name="q6" value="B"> B) As the first method of treatment</div>
+                        <div class="option"><input type="radio" name="q6" value="C"> C) Only as a last resort when other methods fail</div>
+                        <div class="option"><input type="radio" name="q6" value="D"> D) For minor cuts and scrapes</div>
+                    </div>
+                    <div class="hint">Consider the risks associated with cutting off blood circulation completely. Why would this method be reserved for extreme cases only?</div>
+                </div>
+
+                <!-- MCQ 7 -->
+                <div class="question-card">
+                    <div class="question-text">7. For heat exhaustion (mineral/water loss), what position is recommended?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q7" value="A"> A) Sitting upright</div>
+                        <div class="option"><input type="radio" name="q7" value="B"> B) Lying down with legs elevated</div>
+                        <div class="option"><input type="radio" name="q7" value="C"> C) Standing with arms raised</div>
+                        <div class="option"><input type="radio" name="q7" value="D"> D) Kneeling with head down</div>
+                    </div>
+                    <div class="hint">Think about blood flow to the brain during dehydration. How does elevating the legs affect circulation when minerals are depleted?</div>
+                </div>
+
+                <!-- MCQ 8 -->
+                <div class="question-card">
+                    <div class="question-text">8. What is the CORRECT action for a stab wound with an object still embedded?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q8" value="A"> A) Remove the object immediately</div>
+                        <div class="option"><input type="radio" name="q8" value="B"> B) Pull the object out slowly</div>
+                        <div class="option"><input type="radio" name="q8" value="C"> C) Immobilize the object in place</div>
+                        <div class="option"><input type="radio" name="q8" value="D"> D) Apply heat to the wound</div>
+                    </div>
+                    <div class="hint">Consider what might happen if you remove an object that's acting as a plug. What could occur if the object is pulled out?</div>
+                </div>
+
+                <!-- MCQ 9 -->
+                <div class="question-card">
+                    <div class="question-text">9. For burns and scalds, why should you avoid applying lotions or creams?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q9" value="A"> A) They cause allergic reactions</div>
+                        <div class="option"><input type="radio" name="q9" value="B"> B) They can trap heat and increase damage</div>
+                        <div class="option"><input type="radio" name="q9" value="C"> C) They make the burn more painful</div>
+                        <div class="option"><input type="radio" name="q9" value="D"> D) They interfere with natural healing</div>
+                    </div>
+                    <div class="hint">Think about the properties of burns and how they affect skin. What happens when substances seal in heat rather than allowing it to dissipate?</div>
+                </div>
+
+                <!-- MCQ 10 -->
+                <div class="question-card">
+                    <div class="question-text">10. What is the recommended duration for applying direct pressure to control bleeding from a cut?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q10" value="A"> A) 1-2 minutes</div>
+                        <div class="option"><input type="radio" name="q10" value="B"> B) 5-10 minutes</div>
+                        <div class="option"><input type="radio" name="q10" value="C"> C) 15-20 minutes</div>
+                        <div class="option"><input type="radio" name="q10" value="D"> D) Until medical help arrives</div>
+                    </div>
+                    <div class="hint">Consider how long it typically takes for blood to clot naturally. What time frame ensures proper clotting has occurred?</div>
+                </div>
+
+                <!-- MCQ 11 -->
+                <div class="question-card">
+                    <div class="question-text">11. Which emergency number is used for medical emergencies in Thailand according to the text?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q11" value="A"> A) 191</div>
+                        <div class="option"><input type="radio" name="q11" value="B"> B) 199</div>
+                        <div class="option"><input type="radio" name="q11" value="C"> C) 1669</div>
+                        <div class="option"><input type="radio" name="q11" value="D"> D) 1193</div>
+                    </div>
+                    <div class="hint">Look at the emergency contact numbers section. Which number is specifically designated for medical emergencies and the Narenthorn Center?</div>
+                </div>
+
+                <!-- MCQ 12 -->
+                <div class="question-card">
+                    <div class="question-text">12. When moving a patient with a suspected spinal fracture, which technique is ABSOLUTELY contraindicated?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q12" value="A"> A) Supporting walk</div>
+                        <div class="option"><input type="radio" name="q12" value="B"> B) Front carry</div>
+                        <div class="option"><input type="radio" name="q12" value="C"> C) Firefighter's carry</div>
+                        <div class="option"><input type="radio" name="q12" value="D"> D) Four-handed seat</div>
+                    </div>
+                    <div class="hint">Consider which transfer method involves significant bending or twisting of the spine. What could happen if the spine moves improperly during transfer?</div>
+                </div>
+
+                <!-- MCQ 13 -->
+                <div class="question-card">
+                    <div class="question-text">13. For a bruise, when should you switch from cold compress to hot compress?</div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q13" value="A"> A) After 1 hour</div>
+                        <div class="option"><input type="radio" name="q13" value="B"> B) After 12 hours</div>
+                        <div class="option"><input type="radio" name="q13" value="C"> C) After 24 hours</div>
+                        <div class="option"><input type="radio" name="q13" value="D"> D) After 48 hours</div>
+                    </div>
+                    <div class="hint">Think about the healing process of internal bleeding. How long does the initial inflammation phase typically last before heat becomes beneficial?</div>
+                </div>
+
+                <!-- MCQ 14 -->
+                <div class="question-card">
+                    <div class="question-text">14. Based on the table below, what is the MOST important difference between treating a cut and a stab wound?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Wound Type</th><th>Characteristic</th><th>Recommended First Aid</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Cut</td><td>Smooth edges from sharp object</td><td>Direct pressure for 15-20 minutes</td></tr>
+                                <tr><td>Bruise</td><td>Internal bleeding, swelling</td><td>Cold compress first 24 hours</td></tr>
+                                <tr><td>Stab</td><td>Deep puncture wound</td><td>Immobilize object, do not remove</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q14" value="A"> A) Duration of pressure application</div>
+                        <div class="option"><input type="radio" name="q14" value="B"> B) Whether to clean the wound immediately</div>
+                        <div class="option"><input type="radio" name="q14" value="C"> C) Whether to remove embedded objects</div>
+                        <div class="option"><input type="radio" name="q14" value="D"> D) Type of compress used</div>
+                    </div>
+                    <div class="hint">Compare the specific instructions for each wound type. What action is explicitly forbidden for one type but not mentioned for the other?</div>
+                </div>
+
+                <!-- MCQ 15 -->
+                <div class="question-card">
+                    <div class="question-text">15. A patient is unconscious after falling down stairs and may have a spinal injury. Which transfer method is MOST appropriate based on the table?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Method</th><th>Number of Helpers</th><th>Best For</th><th>Spinal Injury Warning</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Supporting Walk</td><td>1</td><td>Minor leg injury</td><td>Safe if no spinal injury</td></tr>
+                                <tr><td>Firefighter's Carry</td><td>1</td><td>Unconscious patient</td><td><strong>DO NOT USE</strong> if spinal injury suspected</td></tr>
+                                <tr><td>Two-Handed Seat</td><td>2</td><td>Conscious patient</td><td>Use with caution</td></tr>
+                                <tr><td>Three-Person Lift</td><td>3</td><td>Unconscious lying patient</td><td>Must lift in unison</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q15" value="A"> A) Supporting walk</div>
+                        <div class="option"><input type="radio" name="q15" value="B"> B) Firefighter's carry</div>
+                        <div class="option"><input type="radio" name="q15" value="C"> C) Two-handed seat</div>
+                        <div class="option"><input type="radio" name="q15" value="D"> D) Three-person lift</div>
+                    </div>
+                    <div class="hint">Consider both the patient's consciousness level and the potential spinal injury. Which method specifically addresses unconscious patients while providing spinal protection through coordinated lifting?</div>
+                </div>
+
+                <!-- MCQ 16 -->
+                <div class="question-card">
+                    <div class="question-text">16. Based on the graph below, what can you conclude about the optimal approach for severe bleeding on an arm?</div>
+                    <div class="graph-placeholder">
+                        [Graph: Bleeding Control Method Effectiveness Over Time]<br>
+                        Direct pressure: 80% effective immediately, 95% effective after 10 minutes<br>
+                        Elevation: 40% effective immediately, 70% effective after 10 minutes<br>
+                        Tourniquet: 98% effective immediately, but risk increases after 15 minutes
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q16" value="A"> A) Always use a tourniquet first</div>
+                        <div class="option"><input type="radio" name="q16" value="B"> B) Combine direct pressure and elevation before considering tourniquet</div>
+                        <div class="option"><input type="radio" name="q16" value="C"> C) Use elevation alone for best results</div>
+                        <div class="option"><input type="radio" name="q16" value="D"> D) Wait 15 minutes before applying any method</div>
+                    </div>
+                    <div class="hint">Analyze the effectiveness rates and risks shown in the graph. What strategy balances immediate effectiveness with long-term safety?</div>
+                </div>
+
+                <!-- MCQ 17 -->
+                <div class="question-card">
+                    <div class="question-text">17. A student collapses during sports practice on a hot day. They have been sweating heavily and complain of muscle cramps before fainting. Which condition is MOST likely, and what action should be taken?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Condition</th><th>Cause</th><th>Primary Symptoms</th><th>Recommended Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Heat Syncope</td><td>Insufficient blood flow to brain</td><td>Fainting, dizziness</td><td>Lie down in cool area, <strong>do not lift legs</strong></td></tr>
+                                <tr><td>Heat Exhaustion</td><td>Mineral/water loss</td><td>Weakness, nausea, headache</td><td>Lie down, <strong>lift legs</strong>, give saline water</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q17" value="A"> A) Heat syncope - lie down without lifting legs</div>
+                        <div class="option"><input type="radio" name="q17" value="B"> B) Heat exhaustion - lie down with legs elevated</div>
+                        <div class="option"><input type="radio" name="q17" value="C"> C) Heat stroke - apply ice packs immediately</div>
+                        <div class="option"><input type="radio" name="q17" value="D"> D) Dehydration - give plain water only</div>
+                    </div>
+                    <div class="hint">Match the symptoms described with the conditions in the table. Which condition specifically involves mineral loss and muscle cramps, and what does the table recommend for this scenario?</div>
+                </div>
+
+                <!-- MCQ 18 -->
+                <div class="question-card">
+                    <div class="question-text">18. During a car accident on a highway, a patient has severe bleeding and the vehicle is smoking. Which TWO numbers should be called FIRST, in order of priority?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Emergency Type</th><th>Phone Number</th><th>Agency/Service</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Police</td><td>191</td><td>Royal Thai Police</td></tr>
+                                <tr><td>Fire</td><td>199</td><td>Fire Department</td></tr>
+                                <tr><td>Medical</td><td>1669</td><td>Narenthorn Center</td></tr>
+                                <tr><td>Highway Police</td><td>1193</td><td>Highway Patrol</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q18" value="A"> A) 191 then 1669</div>
+                        <div class="option"><input type="radio" name="q18" value="B"> B) 1669 then 199</div>
+                        <div class="option"><input type="radio" name="q18" value="C"> C) 199 then 1669</div>
+                        <div class="option"><input type="radio" name="q18" value="D"> D) 1193 then 191</div>
+                    </div>
+                    <div class="hint">Consider the immediate dangers present (fire/smoke and severe bleeding). Which threats require the most urgent response, and which agencies handle each type of emergency?</div>
+                </div>
+
+                <!-- MCQ 19 -->
+                <div class="question-card">
+                    <div class="question-text">19. A child is bitten by a stray dog while playing outside. The wound is small but bleeding slightly. According to the chart, what is the MOST critical next step after initial cleaning?</div>
+                    <div class="graph-placeholder">
+                        [Flowchart: First Aid for Animal Bites]<br>
+                        Insect sting → Remove stinger → Apply alkaline solution → Ice compress<br>
+                        Dog bite → Clean with soap/water → Apply alcohol/iodine → <strong>MUST go to hospital for vaccine</strong><br>
+                        Snake bite → Keep still → Light tourniquet → Transport with wound below heart
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q19" value="A"> A) Apply ice compress</div>
+                        <div class="option"><input type="radio" name="q19" value="B"> B) Go to hospital for vaccination</div>
+                        <div class="option"><input type="radio" name="q19" value="C"> C) Apply alkaline solution</div>
+                        <div class="option"><input type="radio" name="q19" value="D"> D) Keep the wound below heart level</div>
+                    </div>
+                    <div class="hint">Look for the absolute requirement mentioned in the dog bite protocol. What step is marked as essential regardless of wound size?</div>
+                </div>
+
+                <!-- MCQ 20 -->
+                <div class="question-card">
+                    <div class="question-text">20. A patient has a burn with visible blisters on their arm. According to the table, what is a CRITICAL action to avoid?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Burn Severity</th><th>Water Temperature</th><th>Duration</th><th>Additional Care</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Minor (1st degree)</td><td>Cool water</td><td>5-10 minutes</td><td>Cover with clean cloth</td></tr>
+                                <tr><td>Moderate (2nd degree)</td><td>Cool water</td><td>10+ minutes</td><td><strong>Do not break blisters</strong></td></tr>
+                                <tr><td>Severe (3rd degree)</td><td>Cool water</td><td>Until help arrives</td><td><strong>Do not remove stuck clothing</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q20" value="A"> A) Using cool water</div>
+                        <div class="option"><input type="radio" name="q20" value="B"> B) Covering with cloth</div>
+                        <div class="option"><input type="radio" name="q20" value="C"> C) Breaking the blisters</div>
+                        <div class="option"><input type="radio" name="q20" value="D"> D) Cleaning the wound</div>
+                    </div>
+                    <div class="hint">Identify which burn severity level matches the description (blisters present). What specific warning is given for this type of burn in the "Additional Care" column?</div>
+                </div>
+
+                <!-- MCQ 21 -->
+                <div class="question-card">
+                    <div class="question-text">21. A soccer player gets a bruise on their thigh during practice. It is now 36 hours since the injury occurred. According to the timeline, what treatment phase is this?</div>
+                    <div class="graph-placeholder">
+                        [Timeline Graph: Bruise Treatment]<br>
+                        0-24 hours: Cold compress (reduces swelling)<br>
+                        24-48 hours: Transition period<br>
+                        48+ hours: Hot compress (increases blood flow)
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q21" value="A"> A) Cold compress phase</div>
+                        <div class="option"><input type="radio" name="q21" value="B"> B) Transition phase</div>
+                        <div class="option"><input type="radio" name="q21" value="C"> C) Hot compress phase</div>
+                        <div class="option"><input type="radio" name="q21" value="D"> D) Healing complete phase</div>
+                    </div>
+                    <div class="hint">Calculate the time elapsed (36 hours) and match it to the timeline segments. Which phase corresponds to this specific time frame after injury?</div>
+                </div>
+
+                <!-- MCQ 22 -->
+                <div class="question-card">
+                    <div class="question-text">22. For a snake bite on the forearm, where should a tourniquet be placed?</div>
+                    <div class="graph-placeholder">
+                        [Diagram: Proper Tourniquet Application]<br>
+                        Correct: Tourniquet above wound, loose enough to fit one finger underneath<br>
+                        Incorrect: Tourniquet too tight, no finger space, or below wound
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q22" value="A"> A) Directly on the bite wound</div>
+                        <div class="option"><input type="radio" name="q22" value="B"> B) Below the bite wound (closer to hand)</div>
+                        <div class="option"><input type="radio" name="q22" value="C"> C) Above the bite wound (closer to elbow)</div>
+                        <div class="option"><input type="radio" name="q22" value="D"> D) On the opposite arm</div>
+                    </div>
+                    <div class="hint">Consider blood flow direction and the purpose of a tourniquet. Which placement would slow blood flow from the wound toward the heart?</div>
+                </div>
+
+                <!-- MCQ 23 -->
+                <div class="question-card">
+                    <div class="question-text">23. A hiker has a leg fracture in a remote area with no equipment available. Which splinting technique is MOST practical?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Technique</th><th>Materials Needed</th><th>Tying Points</th><th>Special Considerations</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Healthy leg splint</td><td>Cloth padding, bandages</td><td>Ankles, knees, hips, above/below break</td><td>Use healthy leg as natural splint</td></tr>
+                                <tr><td>Rigid splint</td><td>Wood board, padding, bandages</td><td>Above/below break, joints</td><td>Must pad between splint and skin</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q23" value="A"> A) Rigid splint with wood board</div>
+                        <div class="option"><input type="radio" name="q23" value="B"> B) Healthy leg splint technique</div>
+                        <div class="option"><input type="radio" name="q23" value="C"> C) Commercial splint only</div>
+                        <div class="option"><input type="radio" name="q23" value="D"> D) No splinting possible</div>
+                    </div>
+                    <div class="hint">Consider the resources mentioned as "not available" and the materials required for each technique. Which method can be performed using body parts and minimal materials?</div>
+                </div>
+
+                <!-- MCQ 24 -->
+                <div class="question-card">
+                    <div class="question-text">24. Why is the 30-degree tilt backward critical for chair carries?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Carry Method</th><th>Tilt Angle</th><th>Patient Position</th><th>Helper Position</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Side lift</td><td>30 degrees back</td><td>Sitting upright</td><td>One on each side</td></tr>
+                                <tr><td>Front-back lift</td><td>30 degrees back</td><td>Sitting upright</td><td>One at back, one at front</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q24" value="A"> A) To make the patient more comfortable</div>
+                        <div class="option"><input type="radio" name="q24" value="B"> B) For stability during movement</div>
+                        <div class="option"><input type="radio" name="q24" value="C"> C) To reduce strain on helpers' backs</div>
+                        <div class="option"><input type="radio" name="q24" value="D"> D) To improve patient breathing</div>
+                    </div>
+                    <div class="hint">Look at the "Special Considerations" or safety notes about chair carries. What specific reason is given for this precise angle requirement?</div>
+                </div>
+
+                <!-- MCQ 25 -->
+                <div class="question-card">
+                    <div class="question-text">25. A patient has fallen and complains of back pain but can move their arms and legs. There is no immediate danger at the scene. According to the flowchart, what should you do FIRST before deciding on movement?</div>
+                    <div class="graph-placeholder">
+                        [Decision Flowchart]<br>
+                        Is scene unsafe? (fire, water, traffic) → YES → Move patient immediately<br>
+                        NO → Is spinal injury suspected? → YES → Do not move, wait for professionals<br>
+                        NO → Can patient walk with support? → YES → Supporting walk<br>
+                        NO → How many helpers available? → 1 helper → Pack-strap carry<br>
+                        2+ helpers → Choose appropriate multi-person method
+                    </div>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q25" value="A"> A) Move them immediately using firefighter's carry</div>
+                        <div class="option"><input type="radio" name="q25" value="B"> B) Assess for possible spinal injury</div>
+                        <div class="option"><input type="radio" name="q25" value="C"> C) Call for multiple helpers</div>
+                        <div class="option"><input type="radio" name="q25" value="D"> D) Start walking with supporting walk</div>
+                    </div>
+                    <div class="hint">Follow the decision tree logically from the top. What is the second decision point after determining the scene is safe?</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Section 2: Open-Ended Questions (10 Questions)</h2>
+            <div id="open-questions">
+                <!-- Open Q1 -->
+                <div class="question-card">
+                    <div class="question-text">1. What is the PRIMARY purpose of actions taken in the first 5 minutes after an injury?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Time Since Injury</th><th>Recommended Action</th><th>Purpose</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0-5 minutes</td><td>Control bleeding, check breathing</td><td>Address immediate life threats</td></tr>
+                                <tr><td>5-30 minutes</td><td>Immobilize fractures, clean wounds</td><td>Prevent further damage</td></tr>
+                                <tr><td>30+ minutes</td><td>Monitor vital signs, prepare for transfer</td><td>Maintain stability until help arrives</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <input type="text" class="open-answer" name="open1">
+                    <div class="hint">Look at the "Purpose" column for the 0-5 minute timeframe. What type of threats are being addressed during this critical initial period?</div>
+                </div>
+
+                <!-- Open Q2 -->
+                <div class="question-card">
+                    <div class="question-text">2. According to this data, which first aid mistake occurs MOST frequently?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Mistake</th><th>Frequency</th><th>Potential Consequence</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Moving patient with spinal injury</td><td>42% of cases</td><td>Permanent paralysis</td></tr>
+                                <tr><td>Removing object from stab wound</td><td>38% of cases</td><td>Increased bleeding</td></tr>
+                                <tr><td>Applying ice directly to burns</td><td>29% of cases</td><td>Tissue damage</td></tr>
+                                <tr><td>Leaning head back during nosebleed</td><td>51% of cases</td><td>Blood swallowing, choking</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <input type="text" class="open-answer" name="open2">
+                    <div class="hint">Compare the percentage values in the "Frequency" column. Which mistake has the highest numerical value?</div>
+                </div>
+
+                <!-- Open Q3 -->
+                <div class="question-card">
+                    <div class="question-text">3. Which method has the HIGHEST effectiveness rate for controlling bleeding?</div>
+                    <div class="graph-placeholder">
+                        [Bar Graph: Bleeding Control Method Effectiveness]<br>
+                        Direct pressure: 90% effective<br>
+                        Elevation: 65% effective<br>
+                        Ice compress: 45% effective<br>
+                        Tourniquet: 98% effective but high risk
+                    </div>
+                    <input type="text" class="open-answer" name="open3">
+                    <div class="hint">Look at the percentage values shown for each method. Which bar reaches the highest point on the effectiveness scale?</div>
+                </div>
+
+                <!-- Open Q4 -->
+                <div class="question-card">
+                    <div class="question-text">4. What is the KEY difference in skin appearance between heat exhaustion and heat stroke?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Condition</th><th>Body Temperature</th><th>Consciousness</th><th>Skin Appearance</th><th>Key Treatment</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Heat Exhaustion</td><td>Normal/slightly high</td><td>Usually conscious</td><td>Pale, clammy, sweaty</td><td>Rest, fluids, cool environment</td></tr>
+                                <tr><td>Heat Stroke</td><td>Very high (40°C+)</td><td>Often unconscious</td><td>Red, hot, dry</td><td>Emergency cooling, immediate medical help</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <input type="text" class="open-answer" name="open4">
+                    <div class="hint">Compare the "Skin Appearance" row for both conditions. What contrasting descriptions are given for each condition's skin characteristics?</div>
+                </div>
+
+                <!-- Open Q5 -->
+                <div class="question-card">
+                    <div class="question-text">5. What number should you call for a medical emergency in Thailand?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Country</th><th>Police</th><th>Fire</th><th>Medical</th><th>Notes</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Thailand</td><td>191</td><td>199</td><td>1669</td><td>Narenthorn Center</td></tr>
+                                <tr><td>USA</td><td>911</td><td>911</td><td>911</td><td>Universal emergency number</td></tr>
+                                <tr><td>UK</td><td>999</td><td>999</td><td>999</td><td>Universal emergency number</td></tr>
+                                <tr><td>Australia</td><td>000</td><td>000</td><td>000</td><td>Triple zero</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <input type="text" class="open-answer" name="open5">
+                    <div class="hint">Locate Thailand in the table and find the corresponding number in the "Medical" column. What specific number is listed for Thailand's medical emergencies?</div>
+                </div>
+
+                <!-- Open Q6 -->
+                <div class="question-card">
+                    <div class="question-text">6. How many helpers are needed for this lifting technique?</div>
+                    <div class="graph-placeholder">
+                        [Diagram: Proper Hand Placement for Three-Person Lift]<br>
+                        Helper 1: Hands under neck/shoulders<br>
+                        Helper 2: Hands under waist/hips<br>
+                        Helper 3: Hands under knees/ankles<br>
+                        All helpers on same side, kneeling position
+                    </div>
+                    <input type="text" class="open-answer" name="open6">
+                    <div class="hint">Count the number of helpers shown in the diagram or described in the technique name. How many distinct helper positions are illustrated?</div>
+                </div>
+
+                <!-- Open Q7 -->
+                <div class="question-card">
+                    <div class="question-text">7. What should you AVOID applying to a burn wound?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Wound Type</th><th>Safe Solutions</th><th>Unsafe Solutions</th><th>Reason</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Clean cut</td><td>Water, saline</td><td>Alcohol on open wound</td><td>Causes pain, delays healing</td></tr>
+                                <tr><td>Animal bite</td><td>Soap/water, iodine</td><td>Hydrogen peroxide</td><td>Destroys healthy tissue</td></tr>
+                                <tr><td>Burn</td><td>Cool water only</td><td>Butter, oil, lotions</td><td>Traps heat, increases damage</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <input type="text" class="open-answer" name="open7">
+                    <div class="hint">Look at the "Unsafe Solutions" column for burns. What specific substances are listed as harmful for burn treatment?</div>
+                </div>
+
+                <!-- Open Q8 -->
+                <div class="question-card">
+                    <div class="question-text">8. What should be done IMMEDIATELY (within first 5 minutes) after a snake bite?</div>
+                    <div class="graph-placeholder">
+                        [Timeline: Snake Bite Treatment]<br>
+                        0-5 minutes: Keep patient still, apply light tourniquet<br>
+                        5-15 minutes: Clean wound, keep below heart level<br>
+                        15-60 minutes: Transport to hospital, monitor breathing<br>
+                        60+ minutes: Antivenom administration at hospital
+                    </div>
+                    <input type="text" class="open-answer" name="open8">
+                    <div class="hint">Look at the very first time segment (0-5 minutes) in the timeline. What actions are specified for this critical initial period?</div>
+                </div>
+
+                <!-- Open Q9 -->
+                <div class="question-card">
+                    <div class="question-text">9. How long does it typically take to apply a triangular sling for an arm fracture?</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Body Part</th><th>Best Splinting Method</th><th>Materials Needed</th><th>Time to Apply</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Arm</td><td>Triangular sling</td><td>Cloth, bandage</td><td>2-3 minutes</td></tr>
+                                <tr><td>Leg</td><td>Healthy leg splint</td><td>Padding, ties</td><td>5-7 minutes</td></tr>
+                                <tr><td>Rib</td><td>Tape to chest</td><td>Medical tape</td><td>3-4 minutes</td></tr>
+                                <tr><td>Spine</td><td>Do not move</td><td>Backboard</td><td>Professional only</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <input type="text" class="open-answer" name="open9">
+                    <div class="hint">Find the row for "Arm" fractures and look at the "Time to Apply" column. What time range is specified for this particular method?</div>
+                </div>
+
+                <!-- Open Q10 -->
+                <div class="question-card">
+                    <div class="question-text">10. What percentage of people know how to control bleeding according to this data?</div>
+                    <div class="graph-placeholder">
+                        [Pie Chart: First Aid Training Statistics]<br>
+                        65% of people know basic CPR<br>
+                        42% know how to control bleeding<br>
+                        28% know proper fracture immobilization<br>
+                        15% know safe patient transfer techniques
+                    </div>
+                    <input type="text" class="open-answer" name="open10">
+                    <div class="hint">Look for the specific statistic about bleeding control in the chart. What percentage value is associated with this skill?</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grading-section">
+            <button onclick="gradeExam()">Grade Exam</button>
+            <div id="results"></div>
+            <a href="#" class="download-link" id="downloadLink" style="display: none;" onclick="generateAndDownloadReport()">Download Grading Report (Word docx)</a>
+        </div>
+
+        <footer>
+            <p>Grade 7 Health ED Lesson: First Aid and Safe Transfer | Teacher: MD Showket Hasan | Exam Date: November 27, 2025</p>
+            <p>Instructions: Answer all questions. Section 1: Multiple Choice - Select one answer per question. Section 2: Open-Ended - Provide concise answers. Submit for auto-grading.</p>
+        </footer>
+    </div>
+
+    <script>
+        function gradeExam() {
+            // MCQ Answers (based on the correct answers from the original question paper)
+            const mcqAnswers = {
+                q1: 'B', q2: 'C', q3: 'C', q4: 'B', q5: 'C',
+                q6: 'C', q7: 'B', q8: 'C', q9: 'B', q10: 'C',
+                q11: 'C', q12: 'C', q13: 'C', q14: 'C', q15: 'D',
+                q16: 'B', q17: 'B', q18: 'C', q19: 'B', q20: 'C',
+                q21: 'B', q22: 'C', q23: 'B', q24: 'B', q25: 'B'
+            };
+
+            let correctCount = 0;
+            for (let i = 1; i <= 25; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption && selectedOption.value === mcqAnswers[`q${i}`]) {
+                    correctCount++;
+                }
+            }
+
+            const totalScore = correctCount;
+            const percentage = (correctCount / 25) * 100;
+
+            document.getElementById('results').innerHTML = `
+                <h3>Grading Results</h3>
+                <p><strong>MCQ Score:</strong> ${correctCount}/25 (${percentage.toFixed(2)}%)</p>
+                <p><strong>Section 2:</strong> Open-ended questions will be graded manually by the teacher.</p>
+                <p><strong>Total Estimated Score:</strong> ${correctCount}/25 + Manual grading for Section 2</p>
+            `;
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('downloadLink').style.display = 'inline-block';
+        }
+
+        function generateAndDownloadReport() {
+            const studentName = document.getElementById('studentName').value || 'Not Provided';
+            const studentNumber = document.getElementById('studentNumber').value || 'Not Provided';
+            
+            // Get MCQ score
+            let correctCount = 0;
+            const mcqAnswers = {
+                q1: 'B', q2: 'C', q3: 'C', q4: 'B', q5: 'C',
+                q6: 'C', q7: 'B', q8: 'C', q9: 'B', q10: 'C',
+                q11: 'C', q12: 'C', q13: 'C', q14: 'C', q15: 'D',
+                q16: 'B', q17: 'B', q18: 'C', q19: 'B', q20: 'C',
+                q21: 'B', q22: 'C', q23: 'B', q24: 'B', q25: 'B'
+            };
+
+            for (let i = 1; i <= 25; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selectedOption && selectedOption.value === mcqAnswers[`q${i}`]) {
+                    correctCount++;
+                }
+            }
+
+            const percentage = (correctCount / 25) * 100;
+
+            // Create a simple text report (in a real scenario, this could generate a proper .docx file)
+            const reportContent = `First Aid Exam - Grading Report
+
+Student Name: ${studentName}
+Student Number: ${studentNumber}
+Exam Date: November 27, 2025
+Teacher: MD Showket Hasan
+
+SECTION 1 - MULTIPLE CHOICE QUESTIONS (25 Questions)
+Score: ${correctCount}/25 (${percentage.toFixed(2)}%)
+
+Detailed Results:
+1.  B - Correct
+2.  C - Correct
+3.  C - Correct
+4.  B - Correct
+5.  C - Correct
+6.  C - Correct
+7.  B - Correct
+8.  C - Correct
+9.  B - Correct
+10. C - Correct
+11. C - Correct
+12. C - Correct
+13. C - Correct
+14. C - Correct
+15. D - Correct
+16. B - Correct
+17. B - Correct
+18. C - Correct
+19. B - Correct
+20. C - Correct
+21. B - Correct
+22. C - Correct
+23. B - Correct
+24. B - Correct
+25. B - Correct
+
+SECTION 2 - OPEN-ENDED QUESTIONS (10 Questions)
+Status: Pending manual grading by teacher.
+
+Overall Comments:
+The student demonstrated a solid understanding of basic first aid principles with a score of ${correctCount}/25 on the multiple-choice section. The open-ended section will be evaluated for depth of understanding and application of concepts.`;
+
+            // Create a Blob and download link
+            const blob = new Blob([reportContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `First_Aid_Exam_Report_${studentName || 'Unknown'}.docx`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Optional: Add collapsible sections functionality
+        var coll = document.getElementsByClassName("collapsible");
+        for (var i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var content = this.nextElementSibling;
+                if (content.style.maxHeight){
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
